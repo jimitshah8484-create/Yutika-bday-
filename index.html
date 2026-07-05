@@ -71,10 +71,13 @@ button {
     color:white;
     font-size:16px;
     cursor:pointer;
+    margin:10px 5px;
 }
 
 button:hover {
     background:#ff1744;
+    transform:scale(1.05);
+    transition:0.2s;
 }
 
 /* image */
@@ -93,6 +96,14 @@ img {
 @keyframes pop {
     from {transform:scale(1);}
     to {transform:scale(1.1);}
+}
+
+/* episode counter */
+.episode-counter {
+    color:white;
+    margin-bottom:20px;
+    font-size:14px;
+    opacity:0.8;
 }
 </style>
 </head>
@@ -119,36 +130,132 @@ img {
 <p id="res"></p>
 </div>
 
-<!-- STORY -->
+<!-- STORY - Episode 2 -->
 <div id="story" class="hidden">
+<div class="episode-counter">Episode <span id="episodeNum">2</span>/7</div>
 <h2>🎬 Episode 2: Us 💕</h2>
 <div class="card" id="text"></div>
-<button onclick="next()">Next</button>
+<button onclick="prevStory()">← Back</button>
+<button onclick="nextStory()">Next →</button>
+</div>
+
+<!-- EPISODE 3: MEMORIES -->
+<div id="ep3" class="hidden">
+<div class="episode-counter">Episode 3/7</div>
+<h2>🌟 Episode 3: Unforgettable Moments 🌟</h2>
+<div class="card" id="text3"></div>
+<button onclick="prevEp3()">← Back</button>
+<button onclick="nextEp3()">Next →</button>
+</div>
+
+<!-- EPISODE 4: REASONS -->
+<div id="ep4" class="hidden">
+<div class="episode-counter">Episode 4/7</div>
+<h2>💫 Episode 4: Why You're Awesome 💫</h2>
+<div class="card" id="text4"></div>
+<button onclick="prevEp4()">← Back</button>
+<button onclick="nextEp4()">Next →</button>
+</div>
+
+<!-- EPISODE 5: INSIDE JOKES -->
+<div id="ep5" class="hidden">
+<div class="episode-counter">Episode 5/7</div>
+<h2>😂 Episode 5: Our Inside Jokes 😂</h2>
+<div class="card" id="text5"></div>
+<button onclick="prevEp5()">← Back</button>
+<button onclick="nextEp5()">Next →</button>
+</div>
+
+<!-- EPISODE 6: WISHES -->
+<div id="ep6" class="hidden">
+<div class="episode-counter">Episode 6/7</div>
+<h2>🌈 Episode 6: My Wishes For You 🌈</h2>
+<div class="card" id="text6"></div>
+<button onclick="prevEp6()">← Back</button>
+<button onclick="nextEp6()">Next →</button>
 </div>
 
 <!-- PHOTO -->
 <div id="photoPage" class="hidden">
+<div class="episode-counter">Episode 7/7</div>
 <h2>✨ Main Character 💖</h2>
 <img src="https://raw.githubusercontent.com/jimitshah8484-create/Yutika-bday-/main/yutika.jpg" alt="Yutika">
 <p>Look at you… literally glowing ✨</p>
-<button onclick="nextPhoto()">Next</button>
+<button onclick="prevPhoto()">← Back</button>
+<button onclick="nextPhoto()">Next →</button>
 </div>
 
 <!-- COUNTDOWN -->
 <div id="countPage" class="hidden">
-<h2>⏳ Final Episode loading...</h2>
-<div id="timer" style="font-size:24px; margin-top:20px;"></div>
+<h2>⏳ Final Countdown ⏳</h2>
+<p style="font-size:18px; margin:20px;">Until Yutika's Birthday...</p>
+<div id="timer" style="font-size:32px; margin-top:20px; font-weight:bold;"></div>
 </div>
 
 <!-- FINAL -->
 <div id="finalPage" class="hidden">
 <h1 id="final">🎉 HAPPY BIRTHDAY YUTIKA 💖</h1>
 <p>You are the main character of this story ✨</p>
+<p style="font-size:20px; margin-top:30px;">Thank you for being the best! 👑</p>
 </div>
 
 </div>
 
 <script>
+
+// story text - Episode 2
+let msgs=[
+"Episode recap 😌",
+"We laughed at the dumbest things 😂",
+"You annoyed me… a lot 😒",
+"But somehow… you became my favorite person 💖",
+"You make everything feel lighter ✨",
+"And honestly… life is just better with you in it 💙",
+"So yeah… you're kinda important 😌"
+];
+
+// Episode 3 - Memories
+let ep3msgs=[
+"That time we couldn't stop laughing in class 😂",
+"When you had my back no matter what 💪",
+"Late night talks that fixed everything 🌙",
+"Random adventures that became our best memories 🎢",
+"How you always know what to say 💬",
+"Those stupid moments we'll never forget 🤪"
+];
+
+// Episode 4 - Reasons
+let ep4msgs=[
+"You're the most genuine person I know 💎",
+"Your kindness makes the world better 💙",
+"You never let me feel alone 👥",
+"Your sense of humor saves my day 😂",
+"You challenge me to be better 🌟",
+"Your loyalty is absolutely unbreakable 🔐",
+"You celebrate my wins like they're yours 🎉"
+];
+
+// Episode 5 - Inside Jokes
+let ep5msgs=[
+"That ONE thing that always makes us laugh 😂",
+"Remember that awkward moment? Still hilarious 🤣",
+"Our secret code nobody understands 🤫",
+"That phrase we say way too often 😜",
+"The running gag that'll never die 🎭"
+];
+
+// Episode 6 - Wishes
+let ep6msgs=[
+"I wish you endless happiness 💛",
+"May you always find reasons to smile 😊",
+"I hope your dreams come true ✨",
+"That you never forget how special you are 👑",
+"That life gives you everything you deserve 🎁",
+"And that I'm always here cheering you on 📣",
+"Happy Birthday to the best! 🎂💖"
+];
+
+let i=0;
 
 // start
 function start(){
@@ -175,41 +282,145 @@ let a=ans.value.toLowerCase();
 if(a=="idiot"||a=="bestie"){
 puzzle.classList.add("hidden");
 story.classList.remove("hidden");
-show();
+i = 0;
+text.innerText=msgs[i];
 }else res.innerText="Wrong 😒 fake bestie";
 }
 
-// story text
-let msgs=[
-"Episode recap 😌",
-"We laughed at the dumbest things 😂",
-"You annoyed me… a lot 😒",
-"But somehow… you became my favorite person 💖",
-"You make everything feel lighter ✨",
-"And honestly… life is just better with you in it 💙",
-"So yeah… you're kinda important 😌"
-];
-
-let i=0;
-function show(){
-text.innerText=msgs[i];
-}
-
-function next(){
+// Episode 2 Navigation
+function nextStory(){
 i++;
 if(i<msgs.length){
 text.innerText=msgs[i];
 }else{
 story.classList.add("hidden");
-photoPage.classList.remove("hidden");
+ep3.classList.remove("hidden");
+i = 0;
+text3.innerText=ep3msgs[i];
 }
 }
 
-// photo
+function prevStory(){
+if(i > 0){
+i--;
+text.innerText=msgs[i];
+}else{
+story.classList.add("hidden");
+puzzle.classList.remove("hidden");
+}
+}
+
+// Episode 3 Navigation
+function nextEp3(){
+i++;
+if(i<ep3msgs.length){
+text3.innerText=ep3msgs[i];
+}else{
+ep3.classList.add("hidden");
+ep4.classList.remove("hidden");
+i = 0;
+text4.innerText=ep4msgs[i];
+}
+}
+
+function prevEp3(){
+if(i > 0){
+i--;
+text3.innerText=ep3msgs[i];
+}else{
+ep3.classList.add("hidden");
+story.classList.remove("hidden");
+i = msgs.length - 1;
+text.innerText=msgs[i];
+}
+}
+
+// Episode 4 Navigation
+function nextEp4(){
+i++;
+if(i<ep4msgs.length){
+text4.innerText=ep4msgs[i];
+}else{
+ep4.classList.add("hidden");
+ep5.classList.remove("hidden");
+i = 0;
+text5.innerText=ep5msgs[i];
+}
+}
+
+function prevEp4(){
+if(i > 0){
+i--;
+text4.innerText=ep4msgs[i];
+}else{
+ep4.classList.add("hidden");
+ep3.classList.remove("hidden");
+i = ep3msgs.length - 1;
+text3.innerText=ep3msgs[i];
+}
+}
+
+// Episode 5 Navigation
+function nextEp5(){
+i++;
+if(i<ep5msgs.length){
+text5.innerText=ep5msgs[i];
+}else{
+ep5.classList.add("hidden");
+ep6.classList.remove("hidden");
+i = 0;
+text6.innerText=ep6msgs[i];
+}
+}
+
+function prevEp5(){
+if(i > 0){
+i--;
+text5.innerText=ep5msgs[i];
+}else{
+ep5.classList.add("hidden");
+ep4.classList.remove("hidden");
+i = ep4msgs.length - 1;
+text4.innerText=ep4msgs[i];
+}
+}
+
+// Episode 6 Navigation
+function nextEp6(){
+i++;
+if(i<ep6msgs.length){
+text6.innerText=ep6msgs[i];
+}else{
+ep6.classList.add("hidden");
+photoPage.classList.remove("hidden");
+episodeNum.innerText = "7";
+}
+}
+
+function prevEp6(){
+if(i > 0){
+i--;
+text6.innerText=ep6msgs[i];
+}else{
+ep6.classList.add("hidden");
+ep5.classList.remove("hidden");
+i = ep5msgs.length - 1;
+text5.innerText=ep5msgs[i];
+}
+}
+
+// Photo Navigation
 function nextPhoto(){
 photoPage.classList.add("hidden");
 countPage.classList.remove("hidden");
 startTimer();
+}
+
+function prevPhoto(){
+photoPage.classList.add("hidden");
+ep6.classList.remove("hidden");
+i = ep6msgs.length - 1;
+text6.innerText=ep6msgs[i];
 }
 
 // countdown
