@@ -28,6 +28,7 @@ body {
     justify-content:center;
     align-items:center;
     flex-direction:column;
+    z-index:1000;
 }
 
 #intro h1 {
@@ -80,6 +81,15 @@ button:hover {
     transition:0.2s;
 }
 
+/* input */
+input {
+    padding:10px 15px;
+    border:2px solid #ff4d6d;
+    border-radius:10px;
+    font-size:16px;
+    width:200px;
+}
+
 /* image */
 img {
     width:260px;
@@ -105,6 +115,10 @@ img {
     font-size:14px;
     opacity:0.8;
 }
+
+h2 {
+    margin:20px 0 10px 0;
+}
 </style>
 </head>
 
@@ -117,10 +131,10 @@ img {
     <button onclick="start()">▶ Play</button>
 </div>
 
-<div id="main" class="hidden container">
+<div id="main" class="hidden">
 
 <!-- PUZZLE -->
-<div id="puzzle">
+<div id="puzzle" class="container">
 <h2>🎮 Episode 1: The Test 😏</h2>
 <p>Only true besties can pass...</p>
 <p>What do you call me most?</p>
@@ -131,7 +145,7 @@ img {
 </div>
 
 <!-- STORY - Episode 2 -->
-<div id="story" class="hidden">
+<div id="story" class="hidden container">
 <div class="episode-counter">Episode <span id="episodeNum">2</span>/7</div>
 <h2>🎬 Episode 2: Us 💕</h2>
 <div class="card" id="text"></div>
@@ -140,7 +154,7 @@ img {
 </div>
 
 <!-- EPISODE 3: MEMORIES -->
-<div id="ep3" class="hidden">
+<div id="ep3" class="hidden container">
 <div class="episode-counter">Episode 3/7</div>
 <h2>🌟 Episode 3: Unforgettable Moments 🌟</h2>
 <div class="card" id="text3"></div>
@@ -149,7 +163,7 @@ img {
 </div>
 
 <!-- EPISODE 4: REASONS -->
-<div id="ep4" class="hidden">
+<div id="ep4" class="hidden container">
 <div class="episode-counter">Episode 4/7</div>
 <h2>💫 Episode 4: Why You're Awesome 💫</h2>
 <div class="card" id="text4"></div>
@@ -158,7 +172,7 @@ img {
 </div>
 
 <!-- EPISODE 5: INSIDE JOKES -->
-<div id="ep5" class="hidden">
+<div id="ep5" class="hidden container">
 <div class="episode-counter">Episode 5/7</div>
 <h2>😂 Episode 5: Our Inside Jokes 😂</h2>
 <div class="card" id="text5"></div>
@@ -167,7 +181,7 @@ img {
 </div>
 
 <!-- EPISODE 6: WISHES -->
-<div id="ep6" class="hidden">
+<div id="ep6" class="hidden container">
 <div class="episode-counter">Episode 6/7</div>
 <h2>🌈 Episode 6: My Wishes For You 🌈</h2>
 <div class="card" id="text6"></div>
@@ -176,7 +190,7 @@ img {
 </div>
 
 <!-- PHOTO -->
-<div id="photoPage" class="hidden">
+<div id="photoPage" class="hidden container">
 <div class="episode-counter">Episode 7/7</div>
 <h2>✨ Main Character 💖</h2>
 <img src="https://raw.githubusercontent.com/jimitshah8484-create/Yutika-bday-/main/yutika.jpg" alt="Yutika">
@@ -186,14 +200,14 @@ img {
 </div>
 
 <!-- COUNTDOWN -->
-<div id="countPage" class="hidden">
+<div id="countPage" class="hidden container">
 <h2>⏳ Final Countdown ⏳</h2>
 <p style="font-size:18px; margin:20px;">Until Yutika's Birthday...</p>
 <div id="timer" style="font-size:32px; margin-top:20px; font-weight:bold;"></div>
 </div>
 
 <!-- FINAL -->
-<div id="finalPage" class="hidden">
+<div id="finalPage" class="hidden container">
 <h1 id="final">🎉 HAPPY BIRTHDAY YUTIKA 💖</h1>
 <p>You are the main character of this story ✨</p>
 <p style="font-size:20px; margin-top:30px;">Thank you for being the best! 👑</p>
@@ -261,6 +275,7 @@ let i=0;
 function start(){
 intro.classList.add("hidden");
 main.classList.remove("hidden");
+puzzle.classList.remove("hidden");
 createHearts();
 }
 
@@ -278,7 +293,7 @@ setTimeout(()=>h.remove(),6000);
 
 // puzzle
 function check(){
-let a=ans.value.toLowerCase();
+let a=ans.value.toLowerCase().trim();
 if(a=="idiot"||a=="bestie"){
 puzzle.classList.add("hidden");
 story.classList.remove("hidden");
@@ -393,7 +408,6 @@ text6.innerText=ep6msgs[i];
 }else{
 ep6.classList.add("hidden");
 photoPage.classList.remove("hidden");
-episodeNum.innerText = "7";
 }
 }
 
