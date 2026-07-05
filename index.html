@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Yutika 💖</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg,#ff9a9e,#fecfef);
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+.hidden { display:none; }
+
+.container { padding:20px; }
+
+/* Netflix Intro */
+#intro {
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+#intro h1 {
+    color:red;
+    font-size:40px;
+    letter-spacing:5px;
+}
+
+#intro p {
+    color:white;
+    opacity:0.8;
+}
+
+/* floating hearts */
+.heart {
+    position:absolute;
+    animation: float 6s linear infinite;
+}
+@keyframes float {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+
+/* card */
+.card {
+    background:white;
+    color:#333;
+    padding:20px;
+    border-radius:20px;
+    margin:20px auto;
+    width:85%;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* buttons */
+button {
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover {
+    background:#ff1744;
+}
+
+/* image */
+img {
+    width:260px;
+    border-radius:20px;
+    margin-top:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* final */
+#final {
+    font-size:35px;
+    animation: pop 1s infinite alternate;
+}
+@keyframes pop {
+    from {transform:scale(1);}
+    to {transform:scale(1.1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <h1>NETFLIX</h1>
+    <p>Now playing: Yutika's Birthday Story 🎬</p>
+    <button onclick="start()">▶ Play</button>
+</div>
+
+<div id="main" class="hidden container">
+
+<!-- PUZZLE -->
+<div id="puzzle">
+<h2>🎮 Episode 1: The Test 😏</h2>
+<p>Only true besties can pass...</p>
+<p>What do you call me most?</p>
+<input id="ans" placeholder="Your answer...">
+<br><br>
+<button onclick="check()">Unlock Episode</button>
+<p id="res"></p>
+</div>
+
+<!-- STORY -->
+<div id="story" class="hidden">
+<h2>🎬 Episode 2: Us 💕</h2>
+<div class="card" id="text"></div>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- PHOTO -->
+<div id="photoPage" class="hidden">
+<h2>✨ Main Character 💖</h2>
+<img src="https://raw.githubusercontent.com/jimitshah8484-create/Yutika-bday-/main/yutika.jpg" alt="Yutika">
+<p>Look at you… literally glowing ✨</p>
+<button onclick="nextPhoto()">Next</button>
+</div>
+
+<!-- COUNTDOWN -->
+<div id="countPage" class="hidden">
+<h2>⏳ Final Episode loading...</h2>
+<div id="timer" style="font-size:24px; margin-top:20px;"></div>
+</div>
+
+<!-- FINAL -->
+<div id="finalPage" class="hidden">
+<h1 id="final">🎉 HAPPY BIRTHDAY YUTIKA 💖</h1>
+<p>You are the main character of this story ✨</p>
+</div>
+
+</div>
+
+<script>
+
+// start
+function start(){
+intro.classList.add("hidden");
+main.classList.remove("hidden");
+createHearts();
+}
+
+// hearts
+function createHearts(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+}
+
+// puzzle
+function check(){
+let a=ans.value.toLowerCase();
+if(a=="idiot"||a=="bestie"){
+puzzle.classList.add("hidden");
+story.classList.remove("hidden");
+show();
+}else res.innerText="Wrong 😒 fake bestie";
+}
+
+// story text
+let msgs=[
+"Episode recap 😌",
+"We laughed at the dumbest things 😂",
+"You annoyed me… a lot 😒",
+"But somehow… you became my favorite person 💖",
+"You make everything feel lighter ✨",
+"And honestly… life is just better with you in it 💙",
+"So yeah… you're kinda important 😌"
+];
+
+let i=0;
+function show(){
+text.innerText=msgs[i];
+}
+
+function next(){
+i++;
+if(i<msgs.length){
+text.innerText=msgs[i];
+}else{
+story.classList.add("hidden");
+photoPage.classList.remove("hidden");
+}
+}
+
+// photo
+function nextPhoto(){
+photoPage.classList.add("hidden");
+countPage.classList.remove("hidden");
+startTimer();
+}
+
+// countdown
+function startTimer(){
+let bday=new Date("July 31, 2026 00:00:00").getTime();
+
+setInterval(()=>{
+let now=new Date().getTime();
+let d=bday-now;
+
+let days=Math.floor(d/(1000*60*60*24));
+let h=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+let m=Math.floor((d%(1000*60*60))/(1000*60));
+let s=Math.floor((d%(1000*60))/1000);
+
+timer.innerHTML=days+"d "+h+"h "+m+"m "+s+"s";
+
+if(d<0){
+countPage.classList.add("hidden");
+finalPage.classList.remove("hidden");
+}
+},1000);
+}
+
+</script>
+
+</body>
+</html>
